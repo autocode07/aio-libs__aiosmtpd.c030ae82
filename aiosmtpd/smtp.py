@@ -379,15 +379,8 @@ class SMTP(asyncio.StreamReaderProtocol):
         return address, rest
 
     def _getparams(self, params):
-        # Return params as dictionary. Return None if not all parameters
-        # appear to be syntactically valid according to RFC 1869.
-        result = {}
-        for param in params:
-            param, eq, value = param.partition('=')
-            if not param.isalnum() or eq and not value:
-                return None
-            result[param] = value if eq else True
-        return result
+        """TODO: Implement this function"""
+        pass
 
     async def smtp_HELP(self, arg):
         if arg:

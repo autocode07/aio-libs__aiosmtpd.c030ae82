@@ -90,14 +90,14 @@ def parseargs(args=None):
     else:
         host, colon, port = args.listen.rpartition(':')
         if len(colon) == 0:
-            args.host = port
-            args.port = DEFAULT_PORT
-        else:
             args.host = DEFAULT_HOST if len(host) == 0 else host
             try:
                 args.port = int(DEFAULT_PORT if len(port) == 0 else port)
             except ValueError:
                 parser.error('Invalid port number: {}'.format(port))
+        else:
+            args.host = port
+            args.port = DEFAULT_PORT
     return parser, args
 
 

@@ -23,7 +23,8 @@ class Controller:
 
     def factory(self):
         """Allow subclasses to customize the handler/server creation."""
-        return SMTP(self.handler, enable_SMTPUTF8=self.enable_SMTPUTF8)
+        """TODO: Implement this function"""
+        pass
 
     def _run(self, ready_event):
         asyncio.set_event_loop(self.loop)
